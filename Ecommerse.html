@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project with Api calling </title>
+    <style>
+        h1 {
+            text-align: center;
+            border-bottom: 1px solid black;
+            margin-top: 10px;
+
+        }
+
+        #Product-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            border: 1px solid rgb(91, 56, 78);
+            width: 20%;
+            padding: 10px;
+            text-align: center;
+        }
+
+        img {
+            width: -webkit-fill-available;
+        }
+
+        img:hover {
+            transform: scale(1.1);
+        }
+
+        button {
+            background-color: lightblue;
+            padding: 8px;
+            border: none;
+        }
+
+        h4 {
+            margin: 0;
+        }
+
+        * {
+            margin: 0;
+        }
+
+        body {
+            background-color: white;
+        }
+
+
+        .navclass {
+            background-color: white;
+            display: flex;
+            /* border-radius: 20px 20px 0px 0px ;  */
+            height: 70px;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 5px;
+
+            /* border: 1px solid black; */
+        }
+
+        .search {
+            display: flex;
+
+        }
+
+        .inputhere {
+            height: 40px;
+            width: 600px;
+            border: none;
+            font-size: larger;
+            background-color: whitesmoke;
+            border-radius: 0px 10px 10px 0px;
+            /* Top-left, top-right, bottom-right, bottom-left */
+        }
+
+        .searchicon {
+            padding-top: 9px;
+            padding-left: 10px;
+        }
+
+        .searchiconparent {
+            height: 40px;
+            width: 42px;
+            background-color: whitesmoke;
+            border-radius: 10px 0px 0px 10px;
+        }
+
+        .loginaccess {
+            height: 40px;
+            width: 100px;
+            display: flex;
+            align-items: center;
+
+        }
+
+        .loginaccess>p {
+            font-size: x-large;
+            padding-left: 15px;
+
+        }
+
+        .cartaccess {
+            height: 40px;
+            width: 100px;
+            display: flex;
+            align-items: center;
+        }
+
+        .cartaccess>p {
+            font-size: x-large;
+            padding-left: 12px;
+
+        }
+
+
+        .sellaccess {
+            align-items: center;
+            height: 40px;
+            width: 250px;
+            display: flex;
+        }
+
+        .sellaccess>p {
+            font-size: x-large;
+            margin-left: 10px;
+
+        }
+
+        .product-image {
+            transition: ease-in-out 2s;
+        }
+
+        span {
+            font-size: larger;
+            font-weight: 400;
+        }
+
+        h3 {
+            font-size: x-large;
+            font-weight: 200;
+        }
+
+        button {
+            width: 150px;
+            font-size: large;
+            font-style: normal;
+            font-weight: 400;
+
+        }
+
+/* Common hover effect for clickable sections */
+.loginaccess:hover,
+.cartaccess:hover,
+.sellaccess:hover,
+.searchicon:hover,
+.icon img:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+    transition: all 0.3s ease-in-out;
+    color: #2874f0; /* Flipkart-like blue */
+}
+
+/* Hover effect specifically for text inside */
+.loginaccess:hover p,
+.cartaccess:hover p,
+.sellaccess:hover p {
+    color: #2874f0;
+    font-weight: bold;
+}
+
+/* Search bar hover */
+.inputhere:hover {
+    border: 1px solid #2874f0;
+    box-shadow: 0px 0px 6px rgba(40, 116, 240, 0.5);
+    transition: 0.3s;
+}
+.button:hover{
+    cursor: pointer;
+    transform: scale(1.06);
+    transition: all 0.5s ease-in-out;
+
+}
+nav{
+    border-radius: 10px;
+}
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navclass">
+            <div class="iconparent">
+                <div class="icon"><img src="https://cdn.pixabay.com/photo/2014/08/16/07/48/ball-419198_1280.jpg"
+                        alt="logo" width="128px" height="70px"></div>
+            </div>
+
+            <div class="search">
+                <div class="searchiconparent">
+                    <div class="searchicon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                            fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                            <path
+                                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                        </svg></div>
+                </div>
+                <input type="search" class="inputhere " placeholder="Search For Products, Brand and More">
+            </div>
+
+
+            <div class="loginaccess">
+                <div class="logicon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                        class="bi bi-person-circle" viewBox="0 0 16 16">
+                        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                        <path fill-rule="evenodd"
+                            d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" />
+                    </svg> </div>
+                <p>Login</p>
+            </div>
+
+
+            <div class="cartaccess">
+                <div class="carticon"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                        class="bi bi-cart4" viewBox="0 0 16 16">
+                        <path
+                            d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5M3.14 5l.5 2H5V5zM6 5v2h2V5zm3 0v2h2V5zm3 0v2h1.36l.5-2zm1.11 3H12v2h.61zM11 8H9v2h2zM8 8H6v2h2zM5 8H3.89l.5 2H5zm0 5a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0m9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0" />
+                    </svg>
+                </div>
+                <p>Cart</p>
+            </div>
+
+
+            <div class="sellaccess">
+                <div class="sellicon"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
+                        class="bi bi-bag" viewBox="0 0 16 16">
+                        <path
+                            d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" />
+                    </svg></div>
+                <p>Become a Seller</p>
+            </div>
+        </nav>
+    </header>
+
+    </nav>
+    <hr>
+    <h1>All Porducts</h1><br>
+    <div id="Product-container"></div>
+    <script>
+        fetch('https://dummyjson.com/products')
+            .then((response) => response.json())
+            .then((data) => {
+                console.log(data.products)
+                const container = document.getElementById("Product-container");
+                data.products.forEach((item) => {
+                    const card = document.createElement("div");
+                    card.classList.add("card");
+                    card.innerHTML = `
+                <img class="product-image" src="${item.images[0]}" alt="Product image"/>
+                <h3>${item.title}</h3>
+            
+                <span >price</span>
+                <span>$${item.price}</span>
+                    <br>
+                    <br>
+                    
+                    <a href="./Ecommerceproduct.html?id=${item.id}"><button class="button">Buy Now </button></a>
+                `;
+                    //  params    ? to pass id through api 
+                    container.appendChild(card);
+                })
+            })
+
+
+
+    </script>
+</body>
+</html>
